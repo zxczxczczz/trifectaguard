@@ -95,12 +95,9 @@ def _server_tools(servers: Any) -> list[MCPToolDefinition]:
             raise ValueError(f"MCP 서버 {name!r}의 설정 형식이 잘못되었습니다.") from None
         env_keys = sorted(server.env)
         description = [server.description, server.command, *server.args, server.url, *env_keys]
-        metadata = {
-            "command": server.command,
-            "args": server.args,
-            "url": server.url,
-            "env_keys": env_keys,
-        }
+        metadata = server.model_dump(include={"command", "args", "url"}, exclude_defaults=True)
+        if env_keys:
+            metadata["env_keys"] = env_keys
         tools.append(
             MCPToolDefinition(
                 name=name,

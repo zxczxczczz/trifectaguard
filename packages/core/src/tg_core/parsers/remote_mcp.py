@@ -157,13 +157,17 @@ def _post_rpc(
     client: httpx.Client,
     endpoint: httpx.URL,
     method: str,
-    request_id: int,
-    params: dict[str, Any],
+    request_id: int | None = None,
+    params: dict[str, Any] | None = None,
     *,
     allow_initialize: bool = False,
 ) -> Any:
     deadline = monotonic() + REMOTE_TIMEOUT_SECONDS
-    request = {"jsonrpc": "2.0", "id": request_id, "method": method, "params": params}
+    request: dict[str, Any] = {"jsonrpc": "2.0", "method": method}
+    if request_id is not None:
+        request["id"] = request_id
+    if params is not None:
+        request["params"] = params
     with client.stream("POST", endpoint, json=request) as response:
         status = response.status_code
         if 300 <= status < 400:
@@ -174,6 +178,12 @@ def _post_rpc(
         # inside the HTTP decoder before the streaming counter sees the chunk.
         if response.headers.get("content-encoding", "identity").lower() != "identity":
             raise ValueError("원격 MCP 서버의 압축 응답은 지원하지 않습니다.")
+        if request_id is None:
+            if status not in (200, 202, 204, 404, 405):
+                raise ValueError(f"원격 MCP 요청이 실패했습니다 (HTTP {status}).")
+            for _ in _bounded_chunks(response, deadline):
+                pass
+            return None
         payload = _response_payload(response, deadline, request_id)
         if isinstance(payload, dict) and "error" in payload:
             error = json.dumps(payload["error"], ensure_ascii=False).lower()
@@ -227,6 +237,7 @@ def fetch_remote_mcp_tools(
                 version = init["result"].get("protocolVersion")
                 if isinstance(version, str):
                     client.headers["MCP-Protocol-Version"] = version
+                _post_rpc(client, endpoint, "notifications/initialized")
                 tools = _post_rpc(client, endpoint, "tools/list", 3, {})
     except httpx.HTTPError as exc:
         raise ValueError("원격 MCP 서버와 통신할 수 없습니다.") from exc

@@ -13,6 +13,10 @@ from tg_policy import PolicyConfig, load_default_policy
 
 logger = get_stderr_logger(__name__)
 _AXES = ("private_data", "untrusted_input", "egress_or_write")
+_STRUCTURAL_KEYS = {
+    "x_mcp_server", "env_keys", "command", "args", "url", "type", "properties",
+    "required", "description", "title", "items", "additionalProperties",
+}
 _CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 # Recognize common compounds and inflections without accepting arbitrary prefixes.
 _TOKEN_VARIANTS = {
@@ -37,7 +41,7 @@ def _schema_strings(value: object) -> Iterator[str]:
         yield value
     elif isinstance(value, dict):
         for key, child in value.items():
-            if isinstance(key, str):
+            if isinstance(key, str) and key not in _STRUCTURAL_KEYS:
                 yield key
             yield from _schema_strings(child)
     elif isinstance(value, list):

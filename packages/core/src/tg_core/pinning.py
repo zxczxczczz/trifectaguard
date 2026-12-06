@@ -86,19 +86,23 @@ def _pretty_lines(tool: MCPToolDefinition) -> list[str]:
     ).split("\n")
 
 
-def _diff_current_tool(
-    tool: MCPToolDefinition, old_hash: str | None, new_hash: str, baseline: MCPToolDefinition | None
-) -> ToolPinDiff:
+def _finding_signatures(tool: MCPToolDefinition) -> Counter[tuple[str, str, str]]:
     # The rules package also loads scoring, which imports create_lockfile_snapshot.
     from tg_core.rules.injection import detect_injection_and_shadowing
     from tg_core.rules.unicode_hidden import detect_unicode_hidden
 
     schema = json.dumps(tool.inputSchema, ensure_ascii=False, sort_keys=True)
     scan_text = f"{tool.name}\n{tool.description}\n{schema}"
-    hidden = detect_unicode_hidden(scan_text)
-    injection = detect_injection_and_shadowing(scan_text)
+    findings = detect_unicode_hidden(scan_text) + detect_injection_and_shadowing(scan_text)
+    return Counter((f.rule_id, f.severity, f.excerpt) for f in findings)
 
+
+def _diff_current_tool(
+    tool: MCPToolDefinition, old_hash: str | None, new_hash: str, baseline: MCPToolDefinition | None
+) -> ToolPinDiff:
+    new_findings = _finding_signatures(tool)
     if baseline is not None:
+        new_findings -= _finding_signatures(baseline)
         diff = "\n".join(
             unified_diff(
                 _pretty_lines(baseline),
@@ -109,6 +113,7 @@ def _diff_current_tool(
             )
         )
     else:
+        schema = json.dumps(tool.inputSchema, ensure_ascii=False, sort_keys=True)
         summary = f"설명: {tool.description[:240] or '(없음)'}\n입력 스키마: {schema[:240]}"
         if old_hash is None:
             diff = f"+ 도구 추가: {tool.name}\n{summary}"
@@ -120,7 +125,7 @@ def _diff_current_tool(
         old_hash=old_hash,
         new_hash=new_hash,
         text_diff=diff,
-        new_injection_detected=bool(hidden or injection),
+        new_injection_detected=bool(new_findings),
     )
 
 
