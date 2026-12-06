@@ -1,0 +1,8 @@
+{
+  "name": "trifectaguard (isolated)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "agent",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "shutdownAction": "stopCompose"
+}

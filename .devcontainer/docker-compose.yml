@@ -1,0 +1,36 @@
+name: trifectaguard-devcontainer
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    init: true
+    stdin_open: true
+    tty: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "8000:8000"
+    environment:
+      - TG_PORT=8000
+      - TG_LOG_LEVEL=DEBUG
+      - GIT_AUTHOR_NAME=${GIT_USER_NAME:-Dev Container}
+      - GIT_AUTHOR_EMAIL=${GIT_USER_EMAIL:-dev@local}
+      - GIT_COMMITTER_NAME=${GIT_USER_NAME:-Dev Container}
+      - GIT_COMMITTER_EMAIL=${GIT_USER_EMAIL:-dev@local}
+    volumes:
+      # trifectaguard 프로젝트 폴더만 마운트 (호스트 드라이브·SSH 키·GitHub 토큰 미마운트)
+      - ..:/workspace
+      # 컨테이너 전용 .venv / uv 캐시 / agy 로그인·설정 볼륨 유지
+      - venv-cache:/workspace/.venv
+      - uv-cache:/home/dev/.cache/uv
+      - agy-config:/home/dev/.gemini
+
+volumes:
+  venv-cache:
+  uv-cache:
+  agy-config:
