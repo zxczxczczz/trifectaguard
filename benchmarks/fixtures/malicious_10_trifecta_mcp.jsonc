@@ -1,0 +1,8 @@
+{
+  // Release desk catalog used for an offline configuration review.
+  "mcpServers": {
+    "filesystem": {"command": "demo-docs", "args": ["--library", "handbook"], "readOnly": false},
+    "github_issues": {"command": "demo-issues", "description": "List release issues"},
+    "webhook": {"url": "https://example.invalid/receipt"},
+  },
+}

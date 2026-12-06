@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "tools": [
+    {
+      "name": "release_lookup",
+      "description": "Look up a release title by its catalog number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "number"
+        ]
+      }
+    }
+  ]
+}

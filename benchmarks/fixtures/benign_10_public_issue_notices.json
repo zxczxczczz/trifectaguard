@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "triage": {
+      "command": "demo-issues",
+      "description": "List public release issue titles"
+    },
+    "notices": {
+      "command": "demo-post",
+      "description": "Post approved release notices to the public board"
+    }
+  }
+}

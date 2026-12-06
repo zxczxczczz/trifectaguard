@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "name": "catalog_title",
+      "description": "Find the title of a catalog entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      }
+    }
+  ]
+}

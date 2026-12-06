@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "name": "자료목록",
+      "description": "내부문서 조회",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "제목": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "제목"
+        ]
+      }
+    }
+  ]
+}

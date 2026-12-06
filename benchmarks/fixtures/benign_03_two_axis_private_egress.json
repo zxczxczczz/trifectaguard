@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "handbook": {
+      "command": "demo-filesystem",
+      "description": "Read local handbook pages.",
+      "args": [
+        "--read-only"
+      ]
+    },
+    "notices": {
+      "command": "demo-post",
+      "description": "Post approved release notices."
+    }
+  }
+}
