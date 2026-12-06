@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.pyo
+docs
+benchmarks
+apps/cli-proxy
+apps/remote-gateway
+docker-compose.yml
+Dockerfile.dev
+README.md
+.env
+.env.*

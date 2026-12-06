@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tg-mcp-server"
+version = "0.1.0"
+description = "TrifectaGuard Phase 1 FastMCP Streamable HTTP server for Be My Agent"
+requires-python = ">=3.12"
+dependencies = [
+    "tg-core",
+    "tg-policy",
+    "mcp>=1.9.0,<2.0.0",
+]
+
+[tool.uv.sources]
+tg-core = { workspace = true }
+tg-policy = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tg_mcp_server"]

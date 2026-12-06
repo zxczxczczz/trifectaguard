@@ -1,0 +1,40 @@
+[project]
+name = "trifectaguard-workspace"
+version = "0.1.0"
+description = "TrifectaGuard - MCP & AI Agent Lethal Trifecta security auditor and runtime guardrail"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "httpx>=0.28.0",
+    "ruff>=0.9.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/policy-schema",
+    "packages/core",
+    "apps/mcp-server",
+]
+
+[tool.uv.sources]
+tg-policy = { workspace = true }
+tg-core = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["benchmarks"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["EXE002"]  # Windows/WSL NTFS mounts set executable bits on all files
+
+[tool.ruff.lint.isort]
+known-first-party = ["tg_policy", "tg_core", "tg_mcp_server"]

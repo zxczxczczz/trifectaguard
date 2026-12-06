@@ -1,0 +1,48 @@
+services:
+  # Local development MCP server (bind-mounted source for fast iteration)
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: trifectaguard-mcp-dev
+    ports:
+      - "8000:8000"
+    environment:
+      TG_PORT: "8000"
+      TG_LOG_LEVEL: "DEBUG"
+    volumes:
+      - .:/app
+      - tg_dev_venv:/app/.venv
+    command: >
+      sh -c "uv sync --frozen --all-packages --group dev &&
+             uv run --no-sync --package tg-mcp-server python -m tg_mcp_server.server"
+
+  # On-demand dev runner for pytest / ruff / uv lock / bash inside Docker
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    profiles: ["tools"]
+    environment:
+      TG_PORT: "8000"
+      TG_LOG_LEVEL: "DEBUG"
+    volumes:
+      - .:/app
+      - tg_dev_venv:/app/.venv
+    working_dir: /app
+
+  # Exact Be My Agent production build verification (port 8000)
+  mcp-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["prod"]
+    container_name: trifectaguard-mcp-prod
+    ports:
+      - "8000:8000"
+    environment:
+      TG_PORT: "8000"
+      TG_LOG_LEVEL: "INFO"
+
+volumes:
+  tg_dev_venv:

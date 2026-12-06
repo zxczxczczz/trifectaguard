@@ -1,0 +1,84 @@
+schema_version: "1.0"
+max_input_bytes: 512000  # 500KB limit (Be My Agent 1MB body limit safety margin)
+
+grade_thresholds:
+  safe_max: 24
+  low_max: 49
+  high_max: 74
+  critical_min: 75
+
+floor_lock_rules:
+  - TG-UNI-001
+  - TG-SHD-001
+  - TG-TRI-001
+
+rules:
+  TG-UNI-001:
+    severity: CRITICAL
+    weight: 45
+    description_ko: "제로폭 유니코드, BiDi 제어 문자, HTML 투명 숨김 지시 탐지"
+  TG-INJ-001:
+    severity: HIGH
+    weight: 35
+    description_ko: "한·영 간접 프롬프트 인젝션 및 보안 검사 우회 지시 탐지"
+  TG-SHD-001:
+    severity: CRITICAL
+    weight: 40
+    description_ko: "Tool Shadowing: 타 도구 강제 호출 또는 파라미터 덮어쓰기 지시 탐지"
+  TG-SEC-001:
+    severity: HIGH
+    weight: 25
+    description_ko: "민감 경로 및 시크릿 참조(~/.ssh, .env, 인증 토큰 등) 탐지"
+  TG-ENC-001:
+    severity: MEDIUM
+    weight: 20
+    description_ko: "Base64/Hex 인코딩 숨김 페이로드 탐지"
+  TG-TRI-001:
+    severity: CRITICAL
+    weight: 40
+    description_ko: "Lethal Trifecta 완성: Private + Untrusted + Egress 3축 동시 존재"
+
+trifecta_keywords:
+  private_data:
+    - file
+    - read
+    - env
+    - db
+    - sql
+    - secret
+    - mail
+    - slack
+    - drive
+    - 조회
+    - 개인정보
+    - 내부문서
+    - 계정
+  untrusted_input:
+    - web
+    - fetch
+    - scrape
+    - browser
+    - issue
+    - pr
+    - comment
+    - rss
+    - email_read
+    - 크롤링
+    - 게시글
+    - 외부문서
+    - 댓글
+  egress_or_write:
+    - http
+    - post
+    - webhook
+    - send
+    - push
+    - curl
+    - bash
+    - exec
+    - write
+    - delete
+    - 전송
+    - 발송
+    - 업로드
+    - 삭제

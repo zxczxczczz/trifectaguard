@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tg-core"
+version = "0.1.0"
+description = "TrifectaGuard core deterministic security engine, taint tracker, pinning, autofix, and simulator"
+requires-python = ">=3.12"
+dependencies = [
+    "tg-policy",
+    "pydantic>=2.10.0",
+    "httpx>=0.28.0",
+]
+
+[tool.uv.sources]
+tg-policy = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tg_core"]
