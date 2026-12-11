@@ -1,6 +1,6 @@
 # 외부 코드·데이터·도구 사용 내역 증빙·설명 자료
 
-**작품명**　TrifectaGuard　　**검토 기준일**　2026년 12월 6일
+**팀 이름**　bingbong　　**작품명**　TrifectaGuard　　**검토 기준일**　2026년 12월 11일
 
 ## 1. 프로젝트 개요 및 자체 개발 범위
 
@@ -12,7 +12,8 @@ TrifectaGuard는 AI 에이전트에 로컬 설정·스킬 또는 외부 MCP를 �
 | `tg-mcp-server` · 에이전트 구성 | 네 MCP 도구의 서버 어댑터, 빌더 도구 연결·지시문, 판정 보고서 구성 |
 | 벤치마크 | 정상·위험 표본, 회귀 검증 코드와 Streamable HTTP 통합 테스트 |
 
-**저장소 라이선스**　[MIT / Apache-2.0 선택 후 기재]
+**저장소 주소**　<https://github.com/zxczxczczz/trifectaguard>  
+**저장소 라이선스**　별도 오픈소스 라이선스 미지정 (팀 `bingbong` 저작권 유보 · Phase 2 공개 시 MIT 적용 예정)
 
 ## 2. 런타임 외부 오픈소스 라이브러리 목록
 
@@ -75,7 +76,7 @@ TrifectaGuard는 AI 에이전트에 로컬 설정·스킬 또는 외부 MCP를 �
 | `ghcr.io/astral-sh/uv:0.11` | 이미지에서 uv 실행 파일을 복사해 잠금 파일대로 의존성을 설치하고 서버를 실행한다. uv는 MIT 또는 Apache-2.0으로 제공된다. | [Astral uv](https://github.com/astral-sh/uv) |
 | Be My Agent | MCP 컨테이너 직접 빌드 및 노코드 에이전트 구성·운영에 사용하는 공모전 플랫폼 | 공모전 제공 빌더 |
 | Claude Sonnet | 빌더 제공 모델. 온도 0에서 MCP 도구를 선택하고 결과를 한국어로 설명한다. | [Anthropic](https://www.anthropic.com/claude) |
-| Cloudflare Workers 무료 플랜 (선택) | 외부 HTTPS 조회를 허용하는 심사 환경에서 시연용 도구 목록을 제공한다. 오프라인 비교 시나리오는 서비스 없이 실행한다. | [Workers 요금 안내](https://developers.cloudflare.com/workers/platform/pricing/) |
+| Cloudflare Workers 무료 플랜 | 원격 MCP URL 실시간 감사 시연용 읽기 전용 엔드포인트(`https://wispy-bread-cded.justwidenme.workers.dev`) 호스팅 | [Workers 요금 안내](https://developers.cloudflare.com/workers/platform/pricing/) |
 
 ## 5. 벤치마크·시뮬레이터 데이터 출처
 
